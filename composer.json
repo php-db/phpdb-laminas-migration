@@ -1,0 +1,70 @@
+{
+    "name": "php-db/phpdb-laminas-migration",
+    "description": "Rector rules for migrating an application from laminas-db to phpdb.",
+    "license": "BSD-3-Clause",
+    "type": "rector-extension",
+    "keywords": [
+        "phpdb",
+        "laminas-db",
+        "migration",
+        "rector",
+        "dev"
+    ],
+    "homepage": "https://github.com/php-db/phpdb-laminas-migration",
+    "support": {
+        "issues": "https://github.com/php-db/phpdb-laminas-migration/issues",
+        "source": "https://github.com/php-db/phpdb-laminas-migration",
+        "forum": "https://github.com/php-db/phpdb-laminas-migration/discussions"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.3.99"
+        },
+        "allow-plugins": {
+            "infection/extension-installer": true
+        }
+    },
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "rector/rector": "^2.9"
+    },
+    "require-dev": {
+        "infection/infection": "^0.34.1",
+        "phpunit/phpunit": "^11.5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpDb\\LaminasMigration\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PhpDbTest\\LaminasMigration\\Unit\\": "test/unit/",
+            "PhpDbTest\\LaminasMigration\\Integration\\": "test/integration/"
+        }
+    },
+    "scripts": {
+        "check": [
+            "@cs-check",
+            "@static-analysis",
+            "@test",
+            "@test-integration"
+        ],
+        "cs-check": [
+            "mago format --check",
+            "mago lint"
+        ],
+        "cs-fix": [
+            "mago format",
+            "mago lint --fix"
+        ],
+        "mutation-test": "infection",
+        "static-analysis": "mago analyze",
+        "test": "phpunit --colors=always --testsuite \"unit test\"",
+        "test-coverage": "phpunit --colors=always --coverage-clover clover.xml",
+        "test-integration": "phpunit --colors=always --testsuite \"integration test\""
+    }
+}

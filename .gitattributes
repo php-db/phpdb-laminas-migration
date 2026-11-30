@@ -1,0 +1,13 @@
+/.gitattributes export-ignore
+/.github/ export-ignore
+/.gitignore export-ignore
+/.markdownlint.json export-ignore
+/bin/ export-ignore
+/docs/ export-ignore
+/infection.json5.dist export-ignore
+/mago.toml export-ignore
+/mkdocs.yml export-ignore
+/renovate.json export-ignore
+/phpunit.xml.dist export-ignore
+/test/ export-ignore
+/clover.xml export-ignore

@@ -1,0 +1,18 @@
+docs_dir: docs/book
+site_dir: docs/html
+nav:
+    - Home: v1/index.md
+    - 'Reading the TODOs': v1/reading-the-todos.md
+    - Sets:
+        - MySQL: v1/sets/mysql.md
+        - SQL: v1/sets/sql.md
+        - Configuration: v1/sets/config.md
+        - Extending phpdb: v1/sets/extension.md
+site_name: 'phpdb-laminas-migration'
+site_description: 'Rector rules for migrating an application from laminas-db to phpdb'
+repo_url: 'https://github.com/php-db/phpdb-laminas-migration'
+extra:
+    project: Components
+    current_version: v1
+    versions:
+      - v1

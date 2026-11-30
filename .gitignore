@@ -1,0 +1,10 @@
+/.phpunit.cache
+/.phpunit.result.cache
+/phpunit.xml
+/vendor/
+/xdebug_filter.php
+/clover.xml
+/infection.json5
+/infection.log
+/summary.log
+/coveralls-upload.json
