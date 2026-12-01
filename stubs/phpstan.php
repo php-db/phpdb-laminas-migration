@@ -13,6 +13,10 @@ namespace PHPStan {
         public function yes(): bool
         {
         }
+
+        public function no(): bool
+        {
+        }
     }
 }
 

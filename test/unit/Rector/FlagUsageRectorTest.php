@@ -34,7 +34,7 @@ final class FlagUsageRectorTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage(
-            'FlagUsageRector expects FlagMethodCall, FlagNew or FlagClassConstFetch, string given',
+            'FlagUsageRector expects a FlagMethodCall, FlagNew, FlagClassConstFetch, FlagClassReference or FlagString, string given',
         );
 
         (new FlagUsageRector(new MigrationTodo()))->configure(['not a flag']);

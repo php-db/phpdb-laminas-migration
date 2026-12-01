@@ -78,7 +78,7 @@ Each comment names the finding it relates to, for example
 | `LAMINAS_DB_TO_PHPDB` | Every rule below, in the right order |
 | `MYSQL` | MySQL driver, platform and metadata classes |
 | `SQL` | `Sql`, `Select`, predicates and expressions |
-| `CONFIG` | Adapter configuration and service factories |
+| `CONFIG` | Adapter construction and configuration, drivers and service factories |
 | `EXTENSION` | Classes that extend or implement phpdb types |
 | `NAMESPACE` | Every other laminas-db class that phpdb keeps under the same name. Run it last |
 
