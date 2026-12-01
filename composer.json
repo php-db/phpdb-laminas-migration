@@ -68,6 +68,7 @@
             "mago format",
             "mago lint --fix"
         ],
+        "e2e": "phpunit --colors=always --group e2e",
         "mutation-test": "infection",
         "static-analysis": "mago analyze",
         "test": "phpunit --colors=always --testsuite \"unit test\"",

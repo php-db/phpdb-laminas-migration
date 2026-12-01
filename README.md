@@ -101,6 +101,15 @@ php-db/phpdb-mysql packages. Regenerate it after updating them:
 php bin/generate-signatures.php
 ```
 
+The end-to-end tests run the full set on two small sample applications, a
+laminas-mvc one and a Mezzio one, in `test/e2e`, and compare the result with
+each app's `expected/` tree. Run them with `composer e2e`. After a deliberate
+change to a rule, regenerate the expected trees and review the diff:
+
+```bash
+UPDATE_E2E=1 composer e2e
+```
+
 ## Status
 
 This package is in early development. Only some rules are implemented so far;
