@@ -91,7 +91,24 @@ $where->expression('(?, ?) IN ?', [
 ]);
 ```
 
+## R12: in() and notIn() without values
+
+**Flag.** `in()` and `notIn()` require their value set. Pass the values, a
+`Select` or an `Argument` in the same call.
+
+## R21: TableIdentifier setters
+
+**Flag.** `TableIdentifier` is read-only. `setTable()`, `setSchema()` and
+`hasSchema()` are removed: create a new `TableIdentifier` instead, and use
+`getSchema() !== null` in place of `hasSchema()`.
+
+## R24: Varchar without a length
+
+**Flag.** `new Varchar('name')` throws, because phpdb requires a length. Pass
+the length the column was created with.
+
 ## Limits
 
 Arguments are matched by position. A call that passes the value as a named
-argument, such as `equalTo(left: 'a', right: null)`, is not flagged.
+argument, such as `equalTo(left: 'a', right: null)`, is not flagged, and
+neither is a call that unpacks its arguments.

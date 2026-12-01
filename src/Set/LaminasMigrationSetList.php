@@ -22,6 +22,8 @@ final class LaminasMigrationSetList
 
     public const string CONFIG = __DIR__ . '/../../config/sets/config.php';
 
+    public const string GATEWAY = __DIR__ . '/../../config/sets/gateway.php';
+
     public const string EXTENSION = __DIR__ . '/../../config/sets/extension.php';
 
     public const string NAMESPACE = __DIR__ . '/../../config/sets/namespace.php';

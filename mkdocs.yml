@@ -7,6 +7,7 @@ nav:
         - MySQL: v1/sets/mysql.md
         - SQL: v1/sets/sql.md
         - Configuration: v1/sets/config.md
+        - 'Gateways and metadata': v1/sets/gateway.md
         - Extending phpdb: v1/sets/extension.md
         - Namespace: v1/sets/namespace.md
 site_name: 'phpdb-laminas-migration'

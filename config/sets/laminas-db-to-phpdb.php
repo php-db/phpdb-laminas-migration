@@ -10,6 +10,7 @@ return static function (RectorConfig $rectorConfig): void {
         LaminasMigrationSetList::MYSQL,
         LaminasMigrationSetList::SQL,
         LaminasMigrationSetList::CONFIG,
+        LaminasMigrationSetList::GATEWAY,
         LaminasMigrationSetList::EXTENSION,
         LaminasMigrationSetList::NAMESPACE,
     ]);

@@ -43,5 +43,6 @@ area sets in this order:
 1. [MySQL](sets/mysql.md)
 2. [SQL](sets/sql.md)
 3. [Configuration](sets/config.md)
-4. [Extending phpdb](sets/extension.md)
-5. [Namespace](sets/namespace.md)
+4. [Gateways and metadata](sets/gateway.md)
+5. [Extending phpdb](sets/extension.md)
+6. [Namespace](sets/namespace.md)

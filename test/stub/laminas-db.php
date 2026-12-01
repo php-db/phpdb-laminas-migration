@@ -189,3 +189,61 @@ namespace Laminas\Db\Sql\Predicate {
     {
     }
 }
+
+namespace Laminas\Db\Sql {
+    class TableIdentifier
+    {
+        public function __construct($table, $schema = null)
+        {
+        }
+
+        public function setTable($table)
+        {
+        }
+
+        public function setSchema($schema)
+        {
+        }
+
+        public function hasSchema()
+        {
+        }
+
+        public function getSchema()
+        {
+        }
+    }
+}
+
+namespace Laminas\Db\Adapter {
+    class ParameterContainer
+    {
+        public function merge($parameters)
+        {
+        }
+
+        public function setFromArray(array $data)
+        {
+        }
+    }
+}
+
+namespace Laminas\Db\Adapter\Driver {
+    interface DriverInterface
+    {
+        public function getDatabasePlatformName($nameFormat = 'camelCase');
+    }
+}
+
+namespace Laminas\Db\Metadata\Object {
+    class ColumnObject
+    {
+        public function isNullable()
+        {
+        }
+
+        public function getIsNullable()
+        {
+        }
+    }
+}

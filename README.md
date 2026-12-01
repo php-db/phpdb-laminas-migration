@@ -79,6 +79,7 @@ Each comment names the finding it relates to, for example
 | `MYSQL` | MySQL driver, platform and metadata classes |
 | `SQL` | `Sql`, `Select`, predicates and expressions |
 | `CONFIG` | Adapter construction and configuration, drivers and service factories |
+| `GATEWAY` | The adapter, gateways, result sets and metadata |
 | `EXTENSION` | Classes that extend or implement phpdb types |
 | `NAMESPACE` | Every other laminas-db class that phpdb keeps under the same name. Run it last |
 
