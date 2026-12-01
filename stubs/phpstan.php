@@ -46,3 +46,39 @@ namespace PHPStan\Type {
         }
     }
 }
+
+namespace PHPStan\Reflection {
+    use ReflectionClass;
+
+    interface ReflectionProvider
+    {
+        public function hasClass(string $className): bool;
+
+        public function getClass(string $className): ClassReflection;
+    }
+
+    final class ClassReflection
+    {
+        public function getName(): string
+        {
+        }
+
+        public function getParentClass(): ?ClassReflection
+        {
+        }
+
+        /**
+         * @return list<ClassReflection>
+         */
+        public function getParents(): array
+        {
+        }
+
+        /**
+         * @return ReflectionClass<object>
+         */
+        public function getNativeReflection(): ReflectionClass
+        {
+        }
+    }
+}

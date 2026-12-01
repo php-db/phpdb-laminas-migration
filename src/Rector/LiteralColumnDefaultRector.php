@@ -6,7 +6,6 @@ namespace PhpDb\LaminasMigration\Rector;
 
 use Override;
 use PhpParser\Node;
-use PhpParser\Node\Expr\CallLike;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\New_;
 use PhpParser\Node\Name\FullyQualified;
@@ -44,7 +43,14 @@ final class LiteralColumnDefaultRector extends AbstractRector
     #[Override]
     public function refactor(Node $node): ?Node
     {
-        if (! $node instanceof CallLike || $node->isFirstClassCallable() || ! $this->isColumnDefaultCall($node)) {
+        if (
+            (
+                ! $node instanceof New_
+                && ! $node instanceof MethodCall
+            )
+            || $node->isFirstClassCallable()
+            || ! $this->isColumnDefaultCall($node)
+        ) {
             return null;
         }
 
@@ -78,12 +84,10 @@ final class LiteralColumnDefaultRector extends AbstractRector
     /**
      * Whether this creates a column or sets a column's default.
      */
-    private function isColumnDefaultCall(CallLike $call): bool
+    private function isColumnDefaultCall(New_|MethodCall $call): bool
     {
-        return match (true) {
-            $call instanceof New_       => $this->isColumn($call),
-            $call instanceof MethodCall => $this->isName($call->name, 'setDefault') && $this->isColumn($call->var),
-            default                     => false,
-        };
+        return $call instanceof New_
+            ? $this->isColumn($call)
+            : $this->isName($call->name, 'setDefault') && $this->isColumn($call->var);
     }
 }

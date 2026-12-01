@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df539d99d792503c24b1395aae7ae768",
+    "content-hash": "449417ce9fcdf59858e3b32cc210c7da",
     "packages": [
         {
             "name": "phpstan/phpstan",
@@ -912,6 +912,79 @@
             "time": "2026-11-27T15:41:07+00:00"
         },
         {
+            "name": "laminas/laminas-eventmanager",
+            "version": "3.16.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/laminas/laminas-eventmanager.git",
+                "reference": "509ae2e5e87e112a4ef5f02645d72e4b650096be"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/laminas/laminas-eventmanager/zipball/509ae2e5e87e112a4ef5f02645d72e4b650096be",
+                "reference": "509ae2e5e87e112a4ef5f02645d72e4b650096be",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
+            },
+            "conflict": {
+                "container-interop/container-interop": "<1.2",
+                "zendframework/zend-eventmanager": "*"
+            },
+            "require-dev": {
+                "amphp/dns": "^2.4.2",
+                "amphp/socket": "^2.4.2",
+                "boundwize/structarmed": "^0.21.8",
+                "laminas/internal-tooling": "^1.1.1",
+                "laminas/laminas-coding-standard": "~3.1.0",
+                "laminas/laminas-stdlib": "^3.22",
+                "phpbench/phpbench": "^1.7.0",
+                "phpunit/phpunit": "^10.5.66",
+                "psalm/plugin-phpunit": "^0.22.2",
+                "psr/container": "^1.1.2 || ^2.0.2",
+                "sebastian/recursion-context": "^5.0.2",
+                "vimeo/psalm": "^6.20.11"
+            },
+            "suggest": {
+                "laminas/laminas-stdlib": "^2.7.3 || ^3.0, to use the FilterChain feature",
+                "psr/container": "^1.1.2 || ^2.0.2, to use the lazy listeners feature"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Laminas\\EventManager\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Trigger and listen to events within a PHP application",
+            "homepage": "https://laminas.dev",
+            "keywords": [
+                "event",
+                "eventmanager",
+                "events",
+                "laminas"
+            ],
+            "support": {
+                "chat": "https://laminas.dev/chat",
+                "docs": "https://docs.laminas.dev/laminas-eventmanager/",
+                "forum": "https://discourse.laminas.dev",
+                "issues": "https://github.com/laminas/laminas-eventmanager/issues",
+                "rss": "https://github.com/laminas/laminas-eventmanager/releases.atom",
+                "source": "https://github.com/laminas/laminas-eventmanager"
+            },
+            "funding": [
+                {
+                    "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-11-12T11:04:36+00:00"
+        },
+        {
             "name": "laminas/laminas-servicemanager",
             "version": "4.6.0",
             "source": {
@@ -1509,6 +1582,68 @@
                 "source": "https://github.com/php-db/phpdb"
             },
             "time": "2026-11-26T11:56:46+00:00"
+        },
+        {
+            "name": "php-db/phpdb-mysql",
+            "version": "0.5.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-db/phpdb-mysql.git",
+                "reference": "98841be621d4ca0b4f9ced4a0de4afd9bf26c2e1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-db/phpdb-mysql/zipball/98841be621d4ca0b4f9ced4a0de4afd9bf26c2e1",
+                "reference": "98841be621d4ca0b4f9ced4a0de4afd9bf26c2e1",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+                "php-db/phpdb": "^0.6.x-dev"
+            },
+            "require-dev": {
+                "ext-mysqli": "*",
+                "ext-pdo_mysql": "*",
+                "infection/infection": "^0.34.2",
+                "php-db/phpdb-qa-tools": "0.1.x-dev",
+                "phpunit/phpunit": "^12.5.33"
+            },
+            "suggest": {
+                "ext-mysqli": "Required for MySQLi support",
+                "ext-pdo_mysql": "Required for PDO MySQL support",
+                "laminas/laminas-eventmanager": "Required for TableGateway events support"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laminas": {
+                    "config-provider": "PhpDb\\Mysql\\ConfigProvider"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "PhpDb\\Mysql\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "MySQL support for php-db",
+            "homepage": "https://github.com/php-db/phpdb-mysql/discussions",
+            "keywords": [
+                "db",
+                "laminas",
+                "mezzio",
+                "mysql",
+                "php-db"
+            ],
+            "support": {
+                "forum": "https://github.com/php-db/phpdb-mysql/discussions",
+                "issues": "https://github.com/php-db/phpdb-mysql/issues",
+                "source": "https://github.com/php-db/phpdb-mysql"
+            },
+            "time": "2026-10-10T06:21:15+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",

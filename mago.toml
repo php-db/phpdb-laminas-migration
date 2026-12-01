@@ -6,7 +6,7 @@ php-version = "8.3.0"
 workspace = "."
 paths = ["src", "test", "config", "bin"]
 includes = ["vendor", "stubs"]
-excludes = ["config/class-map.php", "test/integration/**/Fixture/**", "test/e2e/**", "test/stub/**"]
+excludes = ["config/class-map.php", "config/signatures.php", "test/integration/**/Fixture/**", "test/e2e/**", "test/stub/**"]
 
 [source.glob]
 literal-separator = false
@@ -43,7 +43,7 @@ no-negated-ternary = { enabled = true }
 no-short-bool-cast = { enabled = true }
 no-inline = { enabled = true }
 no-array-accumulation-in-loop = { enabled = true }
-no-literal-namespace-string = { enabled = true, exclude = ["config/sets/", "src/Rector/"] }
+no-literal-namespace-string = { enabled = true, exclude = ["config/", "src/Rector/", "test/"] }
 no-parameter-shadowing = { enabled = true }
 no-side-effects-with-declarations = { enabled = true }
 prefer-array-spread = { enabled = true }

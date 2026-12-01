@@ -36,6 +36,10 @@ namespace Laminas\Db\Sql {
 
     class Select implements SqlInterface
     {
+        public const JOIN_INNER = 'inner';
+
+        protected $where;
+
         public function __construct($table = null)
         {
         }
@@ -313,6 +317,61 @@ namespace Laminas\Db\Sql\Ddl\Column {
     class Varchar extends Column
     {
         public function __construct($name, $length = null, $nullable = false, $default = null, array $options = [])
+        {
+        }
+    }
+}
+
+namespace Laminas\Db\ResultSet {
+    interface ResultSetInterface extends \Countable, \Traversable
+    {
+        public function initialize($dataSource);
+
+        public function getFieldCount();
+    }
+
+    abstract class AbstractResultSet implements \Iterator, ResultSetInterface
+    {
+        public function initialize($dataSource)
+        {
+        }
+
+        public function getFieldCount()
+        {
+        }
+
+        public function current()
+        {
+        }
+
+        public function toArray()
+        {
+        }
+
+        public function next(): void
+        {
+        }
+
+        public function key(): mixed
+        {
+        }
+
+        public function valid(): bool
+        {
+        }
+
+        public function rewind(): void
+        {
+        }
+
+        public function count(): int
+        {
+        }
+    }
+
+    class ResultSet extends AbstractResultSet
+    {
+        public function setArrayObjectPrototype($arrayObjectPrototype)
         {
         }
     }

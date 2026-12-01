@@ -33,7 +33,9 @@
     },
     "require-dev": {
         "infection/infection": "^0.34.1",
+        "laminas/laminas-eventmanager": "^3.16",
         "php-db/phpdb": "^0.6.0",
+        "php-db/phpdb-mysql": "^0.5",
         "phpunit/phpunit": "^11.5.0"
     },
     "autoload": {
@@ -44,7 +46,8 @@
     "autoload-dev": {
         "psr-4": {
             "PhpDbTest\\LaminasMigration\\Unit\\": "test/unit/",
-            "PhpDbTest\\LaminasMigration\\Integration\\": "test/integration/"
+            "PhpDbTest\\LaminasMigration\\Integration\\": "test/integration/",
+            "PhpDbTestAsset\\LaminasMigration\\": "test/asset/"
         },
         "classmap": [
             "test/stub/"

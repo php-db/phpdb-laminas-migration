@@ -94,6 +94,13 @@ regenerate it from a laminas-db 2.22 checkout and a phpdb checkout:
 php bin/generate-class-map.php path/to/laminas-db/src path/to/phpdb/src
 ```
 
+`config/signatures.php` is generated too, from the installed php-db/phpdb and
+php-db/phpdb-mysql packages. Regenerate it after updating them:
+
+```bash
+php bin/generate-signatures.php
+```
+
 ## Status
 
 This package is in early development. Only some rules are implemented so far;
