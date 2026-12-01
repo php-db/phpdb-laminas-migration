@@ -11,5 +11,6 @@ return static function (RectorConfig $rectorConfig): void {
         LaminasMigrationSetList::SQL,
         LaminasMigrationSetList::CONFIG,
         LaminasMigrationSetList::EXTENSION,
+        LaminasMigrationSetList::NAMESPACE,
     ]);
 };

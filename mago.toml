@@ -6,7 +6,7 @@ php-version = "8.3.0"
 workspace = "."
 paths = ["src", "test", "config", "bin"]
 includes = ["vendor"]
-excludes = ["test/integration/**/Fixture/**", "test/e2e/**"]
+excludes = ["config/class-map.php", "test/integration/**/Fixture/**", "test/e2e/**"]
 
 [source.glob]
 literal-separator = false

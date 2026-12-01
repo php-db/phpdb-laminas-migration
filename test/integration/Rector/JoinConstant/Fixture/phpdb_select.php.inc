@@ -12,6 +12,6 @@ $select->join('b', 'a.id = b.a_id', [], Select::JOIN_OUTER_LEFT);
 use PhpDb\Sql\Select;
 
 $select = new Select('a');
-$select->join('b', 'a.id = b.a_id', [], \PhpDb\Sql\Select::JOIN_LEFT_OUTER);
+$select->join('b', 'a.id = b.a_id', [], Select::JOIN_LEFT_OUTER);
 
 ?>

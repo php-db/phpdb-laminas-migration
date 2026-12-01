@@ -24,6 +24,7 @@ final class LaminasMigrationSetListTest extends TestCase
             'sql'           => [LaminasMigrationSetList::SQL],
             'configuration' => [LaminasMigrationSetList::CONFIG],
             'extension'     => [LaminasMigrationSetList::EXTENSION],
+            'namespace'     => [LaminasMigrationSetList::NAMESPACE],
         ];
     }
 

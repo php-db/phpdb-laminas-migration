@@ -80,8 +80,18 @@ Each comment names the finding it relates to, for example
 | `SQL` | `Sql`, `Select`, predicates and expressions |
 | `CONFIG` | Adapter configuration and service factories |
 | `EXTENSION` | Classes that extend or implement phpdb types |
+| `NAMESPACE` | Every other laminas-db class that phpdb keeps under the same name. Run it last |
 
 Use the area sets to migrate in stages. Run them in the order shown.
+
+## Contributing
+
+`config/class-map.php` is generated. When phpdb adds or removes classes,
+regenerate it from a laminas-db 2.22 checkout and a phpdb checkout:
+
+```bash
+php bin/generate-class-map.php path/to/laminas-db/src path/to/phpdb/src
+```
 
 ## Status
 

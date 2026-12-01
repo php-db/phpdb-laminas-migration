@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types=1);
+
+use Rector\Config\RectorConfig;
+use Rector\Renaming\Rector\Name\RenameClassRector;
+
+return static function (RectorConfig $rectorConfig): void {
+    /** @var array<string, string> $classMap */
+    $classMap = require __DIR__ . '/../class-map.php';
+
+    $rectorConfig->ruleWithConfiguration(RenameClassRector::class, $classMap);
+};

@@ -7,4 +7,6 @@ use Rector\Config\RectorConfig;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->sets([LaminasMigrationSetList::LAMINAS_DB_TO_PHPDB]);
+    $rectorConfig->importNames();
+    $rectorConfig->removeUnusedImports();
 };

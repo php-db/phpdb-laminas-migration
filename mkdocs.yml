@@ -8,6 +8,7 @@ nav:
         - SQL: v1/sets/sql.md
         - Configuration: v1/sets/config.md
         - Extending phpdb: v1/sets/extension.md
+        - Namespace: v1/sets/namespace.md
 site_name: 'phpdb-laminas-migration'
 site_description: 'Rector rules for migrating an application from laminas-db to phpdb'
 repo_url: 'https://github.com/php-db/phpdb-laminas-migration'
