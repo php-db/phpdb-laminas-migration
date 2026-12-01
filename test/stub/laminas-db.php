@@ -225,6 +225,18 @@ namespace Laminas\Db\Adapter {
         public function setFromArray(array $data)
         {
         }
+
+        public function offsetSet($name, $value, $errata = null, $maxLength = null)
+        {
+        }
+
+        public function offsetGet($name)
+        {
+        }
+
+        public function offsetSetErrata($name, $errata)
+        {
+        }
     }
 }
 
@@ -243,6 +255,64 @@ namespace Laminas\Db\Metadata\Object {
         }
 
         public function getIsNullable()
+        {
+        }
+    }
+}
+
+namespace Laminas\Db\Sql {
+    class Sql
+    {
+        public function __construct($adapter, $table = null, $sqlPlatform = null)
+        {
+        }
+
+        public function getSqlStringForSqlObject($sqlObject, $platform = null)
+        {
+        }
+    }
+
+    class Literal implements ExpressionInterface
+    {
+        public function __construct($literal = '')
+        {
+        }
+    }
+}
+
+namespace Laminas\Db\Sql\Ddl\Column {
+    use Laminas\Db\Sql\ExpressionInterface;
+
+    interface ColumnInterface extends ExpressionInterface
+    {
+    }
+
+    class Column implements ColumnInterface
+    {
+        public function __construct($name = null, $nullable = false, $default = null, array $options = [])
+        {
+        }
+
+        public function setDefault($default)
+        {
+        }
+
+        public function setOption($name, $value)
+        {
+        }
+
+        public function setOptions(array $options)
+        {
+        }
+    }
+
+    class Timestamp extends Column
+    {
+    }
+
+    class Varchar extends Column
+    {
+        public function __construct($name, $length = null, $nullable = false, $default = null, array $options = [])
         {
         }
     }

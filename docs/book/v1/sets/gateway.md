@@ -29,3 +29,13 @@ container.
 
 **Flag.** `DriverInterface::getDatabasePlatformName()` is removed. Use
 `$adapter->getPlatform()->getName()` instead.
+
+## R29 and R30: renamed arguments
+
+**Rewrite.** Named arguments that phpdb renamed:
+
+| Call | laminas-db | phpdb |
+| --- | --- | --- |
+| `new ResultSet()` | `arrayObjectPrototype:` | `rowPrototype:` |
+| `new HydratingResultSet()` | `objectPrototype:` | `rowPrototype:` |
+| `ParameterContainer::offsetExists()`, `offsetGet()`, `offsetSet()`, `offsetUnset()` | `name:` | `offset:` |

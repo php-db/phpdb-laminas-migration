@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use PhpDb\LaminasMigration\Rector\FlagAdapterConfigRector;
 use PhpDb\LaminasMigration\Rector\FlagUsageRector;
+use PhpDb\LaminasMigration\Rector\RenameNamedArgumentRector;
 use PhpDb\LaminasMigration\ValueObject\FlagClassReference;
 use PhpDb\LaminasMigration\ValueObject\FlagString;
+use PhpDb\LaminasMigration\ValueObject\RenameNamedArgument;
 use Rector\Config\RectorConfig;
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\Renaming\Rector\Name\RenameClassRector;
@@ -116,4 +118,18 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(FlagUsageRector::class, $flags);
     $rectorConfig->rule(FlagAdapterConfigRector::class);
+    $rectorConfig->ruleWithConfiguration(RenameNamedArgumentRector::class, [
+        new RenameNamedArgument(
+            'Laminas\Db\Adapter\Adapter',
+            RenameNamedArgument::CONSTRUCTOR,
+            'queryResultPrototype',
+            'queryResultSetPrototype',
+        ),
+        new RenameNamedArgument(
+            'PhpDb\Adapter\Adapter',
+            RenameNamedArgument::CONSTRUCTOR,
+            'queryResultPrototype',
+            'queryResultSetPrototype',
+        ),
+    ]);
 };

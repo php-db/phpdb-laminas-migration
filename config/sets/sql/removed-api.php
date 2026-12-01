@@ -2,10 +2,15 @@
 
 declare(strict_types=1);
 
+use PhpDb\LaminasMigration\Rector\BuildSqlStringRector;
 use PhpDb\LaminasMigration\Rector\FlagMissingArgumentRector;
 use PhpDb\LaminasMigration\Rector\FlagUsageRector;
+use PhpDb\LaminasMigration\Rector\LiteralColumnDefaultRector;
+use PhpDb\LaminasMigration\Rector\RenameNamedArgumentRector;
 use PhpDb\LaminasMigration\ValueObject\FlagMethodCall;
 use PhpDb\LaminasMigration\ValueObject\FlagMissingArgument;
+use PhpDb\LaminasMigration\ValueObject\FlagNew;
+use PhpDb\LaminasMigration\ValueObject\RenameNamedArgument;
 use Rector\Config\RectorConfig;
 
 return static function (RectorConfig $rectorConfig): void {
@@ -37,6 +42,34 @@ return static function (RectorConfig $rectorConfig): void {
         }
     }
 
+    $sqlPlatform =
+        'laminas-db passed a platform here, but phpdb takes an adapter. Call buildSqlString($object) and'
+        . ' let the Sql object use its adapter\'s platform.';
+    $namedArguments = [];
+    foreach (['Laminas\Db', 'PhpDb'] as $namespace) {
+        $flags[] = new FlagMethodCall(
+            "{$namespace}\\Sql\\Sql",
+            'getSqlStringForSqlObject',
+            'R16',
+            $sqlPlatform,
+            minArguments: 2,
+        );
+        $flags[] = new FlagNew(
+            "{$namespace}\\Sql\\Sql",
+            'R16',
+            'Sql no longer takes a platform as its third argument; it uses the adapter\'s platform.',
+            minArguments: 3,
+        );
+        $namedArguments[] = new RenameNamedArgument(
+            "{$namespace}\\Sql\\Predicate\\Expression",
+            RenameNamedArgument::CONSTRUCTOR,
+            'valueParameter',
+            'parameters',
+        );
+    }
+
     $rectorConfig->ruleWithConfiguration(FlagUsageRector::class, $flags);
+    $rectorConfig->ruleWithConfiguration(RenameNamedArgumentRector::class, $namedArguments);
+    $rectorConfig->rules([BuildSqlStringRector::class, LiteralColumnDefaultRector::class]);
     $rectorConfig->ruleWithConfiguration(FlagMissingArgumentRector::class, $missing);
 };

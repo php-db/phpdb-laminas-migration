@@ -16,3 +16,11 @@ those classes. Search for them with:
 ```bash
 grep -rn "Laminas\\\\Db\|Zend\\\\Db" config src
 ```
+
+## R32: component exception interfaces
+
+**Rewrite, review.** The five per-component exception interfaces, such as
+`Laminas\Db\Sql\Exception\ExceptionInterface`, become
+`PhpDb\Exception\ExceptionInterface`. That interface is implemented by every
+phpdb exception, so a `catch` that names it handles more than before. Each
+such `try` gets a `review` TODO.

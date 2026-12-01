@@ -17,6 +17,6 @@ final readonly class FlagNew
         public string $class,
         public string $findingId,
         public string $message,
-        public int $minArguments = 0,
+        public int $minArguments,
     ) {}
 }

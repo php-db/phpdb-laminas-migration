@@ -78,3 +78,8 @@ example `PhpDb\Mysql\Pdo\Driver` and `PhpDb\Mysql\Pdo\Connection`.
 Any expression that names one of their laminas-db classes is flagged: `new`,
 `::class`, `instanceof`, static calls and static properties. Type
 declarations and `use` imports are not flagged.
+
+## R4: renamed Adapter argument
+
+**Rewrite.** The named argument `queryResultPrototype:` of `new Adapter()`
+becomes `queryResultSetPrototype:`.

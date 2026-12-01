@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PhpDb\LaminasMigration\Rector\FlagColumnStorageOptionRector;
 use Rector\Config\RectorConfig;
 use Rector\Renaming\Rector\Name\RenameClassRector;
 
@@ -26,4 +27,5 @@ return static function (RectorConfig $rectorConfig): void {
     }
 
     $rectorConfig->ruleWithConfiguration(RenameClassRector::class, $renames);
+    $rectorConfig->rule(FlagColumnStorageOptionRector::class);
 };

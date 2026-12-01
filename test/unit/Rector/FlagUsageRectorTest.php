@@ -24,7 +24,7 @@ final class FlagUsageRectorTest extends TestCase
 
         (new FlagUsageRector(new MigrationTodo()))->configure([
             new FlagMethodCall('A', 'b', 'R1', 'message'),
-            new FlagNew('A', 'R1', 'message'),
+            new FlagNew('A', 'R1', 'message', minArguments: 0),
             new FlagClassConstFetch('A', 'B', 'R1', 'message'),
         ]);
     }

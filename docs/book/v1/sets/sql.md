@@ -48,6 +48,20 @@ new Expression('UPPER(?)', [['name' => 'identifier']]);
 new Expression('UPPER(?)', [Argument::identifier('name')]);
 ```
 
+## R8: Select as a value
+
+**Rewrite.** A `Select` passed as a comparison operand or an `Expression`
+parameter is wrapped in `Argument\Select`. Only values whose type is known to
+be a `Select` are wrapped. `in()` and `notIn()` already accept a bare `Select`.
+
+```php
+// Before
+$where->equalTo('total', $select);
+
+// After
+$where->equalTo('total', new Argument\Select($select));
+```
+
 ## R9: Expression inside in()
 
 **Flag.** An `Expression` inside an `in()` or `notIn()` value list is a
@@ -67,6 +81,14 @@ and `new Operator()` are flagged too.
 Wrap the operand in `Argument\Identifier`, `Argument\Value` or
 `Argument\Literal`.
 
+## R16: getSqlStringForSqlObject()
+
+**Rewrite** when only the SQL object is passed:
+`$sql->getSqlStringForSqlObject($select)` becomes
+`$sql->buildSqlString($select)`. **Flag** when a platform is passed as well,
+because `buildSqlString()` takes an adapter there, and for `new Sql()` with a
+platform as its third argument.
+
 ## R18: TYPE_* constants
 
 **Flag.** The `TYPE_*` constants are removed from `ExpressionInterface` and
@@ -77,6 +99,25 @@ every class that implements it. Use the matching `Argument` class instead.
 **Flag.** `Expression::setTypes()` and `getTypes()`, the third argument of
 `new Expression()`, and `Operator`'s `setLeftType()`, `getLeftType()`,
 `setRightType()` and `getRightType()` are removed.
+
+## R20: renamed Expression argument
+
+**Rewrite.** The named argument `valueParameter:` of `new Predicate\Expression()`
+becomes `parameters:`.
+
+## R25: Literal column defaults
+
+**Rewrite.** A column default given as `new Sql\Literal(...)` becomes
+`new Sql\Argument\Literal(...)`, in a column constructor or in
+`setDefault()`. The generated SQL is the same.
+
+```php
+// Before
+new Timestamp('created_at', false, new Literal('CURRENT_TIMESTAMP'));
+
+// After
+new Timestamp('created_at', false, new Argument\Literal('CURRENT_TIMESTAMP'));
+```
 
 ## R33: multi-column in() with a subselect
 

@@ -6,6 +6,7 @@ use PhpDb\LaminasMigration\Rector\FlagInPredicateRector;
 use PhpDb\LaminasMigration\Rector\FlagNullComparisonRector;
 use PhpDb\LaminasMigration\Rector\FlagTypedParameterRector;
 use PhpDb\LaminasMigration\Rector\FlagUsageRector;
+use PhpDb\LaminasMigration\Rector\WrapSelectValueRector;
 use PhpDb\LaminasMigration\ValueObject\FlagClassConstFetch;
 use PhpDb\LaminasMigration\ValueObject\FlagMethodCall;
 use PhpDb\LaminasMigration\ValueObject\FlagNew;
@@ -77,5 +78,6 @@ return static function (RectorConfig $rectorConfig): void {
         FlagTypedParameterRector::class,
         FlagNullComparisonRector::class,
         FlagInPredicateRector::class,
+        WrapSelectValueRector::class,
     ]);
 };

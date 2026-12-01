@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 use PhpDb\LaminasMigration\Rector\FlagMissingArgumentRector;
 use PhpDb\LaminasMigration\Rector\FlagUsageRector;
+use PhpDb\LaminasMigration\Rector\RenameNamedArgumentRector;
 use PhpDb\LaminasMigration\ValueObject\FlagClassReference;
 use PhpDb\LaminasMigration\ValueObject\FlagMethodCall;
 use PhpDb\LaminasMigration\ValueObject\FlagMissingArgument;
+use PhpDb\LaminasMigration\ValueObject\RenameNamedArgument;
 use Rector\Config\RectorConfig;
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\Renaming\ValueObject\MethodCallRename;
@@ -62,7 +64,32 @@ return static function (RectorConfig $rectorConfig): void {
         );
     }
 
+    $namedArguments = [];
+    foreach (['Laminas\Db', 'PhpDb'] as $namespace) {
+        $namedArguments[] = new RenameNamedArgument(
+            "{$namespace}\\ResultSet\\ResultSet",
+            RenameNamedArgument::CONSTRUCTOR,
+            'arrayObjectPrototype',
+            'rowPrototype',
+        );
+        $namedArguments[] = new RenameNamedArgument(
+            "{$namespace}\\ResultSet\\HydratingResultSet",
+            RenameNamedArgument::CONSTRUCTOR,
+            'objectPrototype',
+            'rowPrototype',
+        );
+        foreach (['offsetExists', 'offsetGet', 'offsetSet', 'offsetUnset'] as $method) {
+            $namedArguments[] = new RenameNamedArgument(
+                "{$namespace}\\Adapter\\ParameterContainer",
+                $method,
+                'name',
+                'offset',
+            );
+        }
+    }
+
     $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, $renames);
+    $rectorConfig->ruleWithConfiguration(RenameNamedArgumentRector::class, $namedArguments);
     $rectorConfig->ruleWithConfiguration(FlagUsageRector::class, $flags);
     $rectorConfig->ruleWithConfiguration(FlagMissingArgumentRector::class, $missing);
 };

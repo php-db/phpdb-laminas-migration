@@ -45,3 +45,11 @@ $adapter = new Adapter(new Driver($connection), new AdapterPlatform());
 The generic PDO driver, `Adapter\Driver\Pdo\Pdo`, is not renamed, because
 it could be connected to any database. Its MySQL replacement is
 `PhpDb\Mysql\Pdo\Driver`.
+
+## R26: storage and column format options
+
+**Flag.** phpdb-mysql accepts only `STORAGE DISK` or `MEMORY` and
+`COLUMN_FORMAT FIXED`, `DYNAMIC` or `DEFAULT`, in any case. Any other value
+throws a `ValueError`; laminas-db rendered it as written. The option is
+flagged where it is a literal string in a column constructor, `setOption()` or
+`setOptions()`.
