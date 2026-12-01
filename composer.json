@@ -33,6 +33,7 @@
     },
     "require-dev": {
         "infection/infection": "^0.34.1",
+        "php-db/phpdb": "^0.6.0",
         "phpunit/phpunit": "^11.5.0"
     },
     "autoload": {
@@ -44,7 +45,10 @@
         "psr-4": {
             "PhpDbTest\\LaminasMigration\\Unit\\": "test/unit/",
             "PhpDbTest\\LaminasMigration\\Integration\\": "test/integration/"
-        }
+        },
+        "classmap": [
+            "test/stub/"
+        ]
     },
     "scripts": {
         "check": [

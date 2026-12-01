@@ -18,8 +18,8 @@ Each rule either rewrites code or leaves it alone and adds a comment:
   slightly differently, for example by catching more exceptions. The rule
   adds a `TODO(phpdb-migration)` comment that starts with `review`.
 - **Flag:** the right change depends on what the code meant. The rule leaves
-  the code alone and adds a `TODO(phpdb-migration)` comment that explains the
-  break and the replacement.
+  the code alone and adds a `/** TODO(phpdb-migration) … */` docblock that
+  explains the break and the replacement.
 
 Each comment names the finding it relates to, for example
 `TODO(phpdb-migration) R10:`, which matches a heading in the documentation.

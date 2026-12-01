@@ -1,0 +1,191 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Laminas\Db\Sql {
+    interface SqlInterface
+    {
+    }
+
+    interface ExpressionInterface
+    {
+        public const TYPE_IDENTIFIER = 'identifier';
+        public const TYPE_VALUE      = 'value';
+        public const TYPE_LITERAL    = 'literal';
+        public const TYPE_SELECT     = 'select';
+    }
+
+    abstract class AbstractExpression implements ExpressionInterface
+    {
+    }
+
+    class Expression extends AbstractExpression
+    {
+        public function __construct($expression = '', $parameters = null, array $types = [])
+        {
+        }
+
+        public function setTypes(array $types)
+        {
+        }
+
+        public function getTypes()
+        {
+        }
+    }
+
+    class Select implements SqlInterface
+    {
+        public function __construct($table = null)
+        {
+        }
+
+        public function where($predicate)
+        {
+        }
+    }
+
+    class Where extends Predicate\Predicate
+    {
+    }
+
+    class Having extends Predicate\Predicate
+    {
+    }
+}
+
+namespace Laminas\Db\Sql\Predicate {
+    use Laminas\Db\Sql\AbstractExpression;
+    use Laminas\Db\Sql\ExpressionInterface;
+
+    interface PredicateInterface extends ExpressionInterface
+    {
+    }
+
+    class PredicateSet implements PredicateInterface
+    {
+        public const OP_AND = 'AND';
+    }
+
+    class Predicate extends PredicateSet
+    {
+        public function equalTo($left, $right, $leftType = self::TYPE_IDENTIFIER, $rightType = self::TYPE_VALUE)
+        {
+        }
+
+        public function notEqualTo($left, $right, $leftType = self::TYPE_IDENTIFIER, $rightType = self::TYPE_VALUE)
+        {
+        }
+
+        public function lessThan($left, $right, $leftType = self::TYPE_IDENTIFIER, $rightType = self::TYPE_VALUE)
+        {
+        }
+
+        public function greaterThan($left, $right, $leftType = self::TYPE_IDENTIFIER, $rightType = self::TYPE_VALUE)
+        {
+        }
+
+        public function lessThanOrEqualTo($left, $right, $leftType = self::TYPE_IDENTIFIER, $rightType = self::TYPE_VALUE)
+        {
+        }
+
+        public function greaterThanOrEqualTo($left, $right, $leftType = self::TYPE_IDENTIFIER, $rightType = self::TYPE_VALUE)
+        {
+        }
+
+        public function like($identifier, $like)
+        {
+        }
+
+        public function notLike($identifier, $notLike)
+        {
+        }
+
+        public function expression($expression, $parameters = null)
+        {
+        }
+
+        public function isNull($identifier)
+        {
+        }
+
+        public function in($identifier, $valueSet = null)
+        {
+        }
+
+        public function notIn($identifier, $valueSet = null)
+        {
+        }
+
+        public function between($identifier, $minValue, $maxValue)
+        {
+        }
+
+        public function notBetween($identifier, $minValue, $maxValue)
+        {
+        }
+    }
+
+    class Expression extends \Laminas\Db\Sql\Expression implements PredicateInterface
+    {
+        public function __construct($expression = null, $valueParameter = null)
+        {
+        }
+    }
+
+    class Operator extends AbstractExpression implements PredicateInterface
+    {
+        public function __construct($left = null, $operator = '=', $right = null, $leftType = 'identifier', $rightType = 'value')
+        {
+        }
+
+        public function setLeftType($type)
+        {
+        }
+
+        public function getLeftType()
+        {
+        }
+
+        public function setRightType($type)
+        {
+        }
+
+        public function getRightType()
+        {
+        }
+    }
+
+    class In extends AbstractExpression implements PredicateInterface
+    {
+        public function __construct($identifier = null, $valueSet = null)
+        {
+        }
+    }
+
+    class NotIn extends In
+    {
+    }
+
+    class Between extends AbstractExpression implements PredicateInterface
+    {
+        public function __construct($identifier = null, $minValue = null, $maxValue = null)
+        {
+        }
+    }
+
+    class NotBetween extends Between
+    {
+    }
+
+    class Like extends AbstractExpression implements PredicateInterface
+    {
+        public function __construct($identifier = null, $like = null)
+        {
+        }
+    }
+
+    class NotLike extends Like
+    {
+    }
+}

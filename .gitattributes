@@ -11,3 +11,4 @@
 /phpunit.xml.dist export-ignore
 /test/ export-ignore
 /clover.xml export-ignore
+/stubs/ export-ignore
